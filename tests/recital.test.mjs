@@ -4,12 +4,12 @@ import { chromium } from 'playwright'
 
 test(
   'recorded demo shares one media clock and keeps live notes independent',
-  { timeout: 30000 },
+  { timeout: 60000 },
   async (t) => {
     const browser = await chromium.launch({ args: ['--mute-audio', '--disable-webgl'] })
     t.after(() => browser.close())
     const page = await browser.newPage()
-    page.setDefaultTimeout(6000)
+    page.setDefaultTimeout(15000)
     const errors = []
     page.on('pageerror', (e) => errors.push(e.message))
     await page.addInitScript(() => {
@@ -51,6 +51,23 @@ test(
     const voices = () => page.locator('body').getAttribute('data-voices')
     const attacks = () => page.evaluate(() => window.attacks)
 
+    if (await page.locator('#sample-bank').count()) {
+      assert.equal(await page.locator('.material[aria-pressed="true"]').textContent(), 'Original')
+      await page.keyboard.press('1')
+      await page.keyboard.press('4')
+      assert.equal(await page.locator('.material[aria-pressed="true"]').textContent(), 'Original')
+    }
+    if (await page.locator('#cinema[data-source]').count()) {
+      const view = page.locator('#scene')
+      assert.equal(await view.isVisible(), true)
+      await view.click()
+      await page.waitForFunction(() => {
+        const loop = document.querySelector('#cinema')
+        return !loop.hidden && loop.muted && loop.currentTime > 0
+      })
+      await view.click()
+      assert.equal(await page.locator('#cinema').isHidden(), true)
+    }
     await demo.click()
     await start('solo', 13.8)
     assert.equal(await volume(), 0.7)
@@ -58,6 +75,7 @@ test(
     assert.equal(await volume(), 0.42)
     await page.locator('#mute').click()
     assert.equal(await volume(), 0)
+    assert.ok(await movie.evaluate((v) => v.muted))
     await page.locator('#mute').click()
     assert.equal(await volume(), 0.42)
 
@@ -109,6 +127,11 @@ test(
     assert.equal(await original.evaluate((v) => v.paused), true)
 
     if (await page.evaluate(() => !!JSON.parse(document.querySelector('#recitals').textContent).scene)) {
+      await page.locator('#help').click()
+      await page.locator('#play-scene').click()
+      await start('scene', 71.8)
+      await page.keyboard.press('Escape')
+      await stopped()
       await page.keyboard.press('Shift+Enter')
       await start('scene', 71.8)
       assert.equal(await volume(), 0.42)

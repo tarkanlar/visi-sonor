@@ -36,6 +36,9 @@ body {
 .cinema #surface {
   mix-blend-mode: screen;
 }
+.cinema #fallback {
+  display: none;
+}
 .cinema #fade {
   background: linear-gradient(
     to bottom,
@@ -364,12 +367,11 @@ h2,
   }
 }
 @media (max-width: 955px) {
-  #scene span {
-    display: none;
-  }
   #scene {
-    padding: 3px;
-    border-radius: 99px;
+    gap: 5px;
+    padding: 3px 9px 3px 4px;
+    font-size: 12px;
+    margin: 0;
   }
   #colors {
     gap: 14px;
@@ -413,7 +415,7 @@ h2,
     font-size: 12px;
   }
 }
-@media (max-width: 660px) {
+@media (max-width: 665px) {
   #colors {
     position: absolute;
     top: 54px;
@@ -551,7 +553,7 @@ body[data-recital] :is(#prompt, #pitch) {
   border-color: #86e6d46b;
   color: #a1f3de;
 }
-.split #surface {
+.split :is(#surface, #fallback) {
   left: auto;
   width: 62%;
   mask-image: linear-gradient(to right, transparent, black 14%);
@@ -759,7 +761,7 @@ body[data-recital] :is(#prompt, #pitch) {
   font-size: 13px;
   text-align: center;
 }
-@media (min-width: 661px) and (max-width: 850px), (max-width: 380px) {
+@media (min-width: 666px) and (max-width: 955px), (max-width: 380px) {
   #get-mac {
     padding: 0 8px;
     margin: 0;
@@ -768,7 +770,7 @@ body[data-recital] :is(#prompt, #pitch) {
     display: none;
   }
 }
-@media (min-width: 381px) and (max-width: 660px) {
+@media (min-width: 381px) and (max-width: 665px) {
   #get-mac {
     padding: 0 9px;
     margin: 0;
@@ -781,5 +783,137 @@ body[data-recital] :is(#prompt, #pitch) {
   }
   #get-mac span {
     display: inline;
+  }
+}
+
+/* Give the film and Mac controls their intrinsic width before centering the voices. */
+@media (min-width: 666px) {
+  header:has(#scene:not([hidden])) {
+    grid-template-columns: 1fr auto minmax(max-content, 1fr);
+    gap: clamp(16px, 2vw, 34px);
+  }
+}
+@media (min-width: 956px) and (max-width: 1050px) {
+  #scene:not([hidden]) ~ em {
+    display: none;
+  }
+}
+@media (max-width: 665px) {
+  header:has(#scene:not([hidden])) {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .utilities:has(#scene:not([hidden])) {
+    grid-column: 2;
+    gap: 2px;
+  }
+  .cinema #scene svg {
+    margin: 0 1px;
+  }
+}
+@media (max-width: 490px) {
+  header:has(#scene:not([hidden])) {
+    inset-inline: 10px;
+  }
+  #scene:not([hidden]) + #get-mac {
+    font-size: 12px;
+    padding: 0 8px;
+    margin: 0;
+  }
+  #scene:not([hidden]) + #get-mac svg {
+    display: none;
+  }
+  #scene:not([hidden]) + #get-mac span {
+    display: inline;
+  }
+}
+@media (min-width: 370px) and (max-width: 445px), (min-width: 766px) and (max-width: 819px) {
+  header:has(#scene:not([hidden])) h1 svg {
+    display: none;
+  }
+}
+@media (min-width: 370px) and (max-width: 390px) {
+  header:has(#scene:not([hidden])) h1 {
+    font-size: 12px;
+  }
+}
+@media (min-width: 766px) and (max-width: 819px) {
+  header:has(#scene:not([hidden])) h1 {
+    font-size: 16px;
+  }
+}
+@media (max-width: 369px) {
+  header:has(#scene:not([hidden])) h1 {
+    font-size: 0;
+    gap: 0;
+  }
+}
+
+/* Leave room for the seek bar while keeping all three parts of the demo in view. */
+@media (max-aspect-ratio: 1/1) {
+  .cinema :is(#cinema, #recital) {
+    top: 47%;
+    transform: translateY(-50%);
+    height: min(75%, 105vw);
+    mask-image: linear-gradient(transparent, black 16%, black 85%, transparent);
+  }
+  .split {
+    --start: max(84px, 10%);
+    --stop: calc(var(--bottom) + 113px);
+    --space: calc(100% - var(--start) - var(--stop));
+  }
+  .split #recital,
+  .fingering.split #recital {
+    top: var(--start);
+    width: 100%;
+    height: calc(var(--space) * 0.48);
+    mask-image: linear-gradient(transparent, black 8%, black 87%, transparent);
+  }
+  .split :is(#surface, #fallback) {
+    inset: calc(var(--start) + var(--space) * 0.39) 0 auto;
+    width: 100%;
+    height: calc(var(--space) * 0.65);
+    mask-image: linear-gradient(transparent, black 21%, black 90%, transparent);
+  }
+  .fingering.split #recital {
+    height: calc(var(--space) * 0.33);
+  }
+  .fingering.split #surface {
+    top: calc(var(--start) + var(--space) * 0.23);
+    height: calc(var(--space) * 0.48);
+    mask-image: linear-gradient(transparent, black 21%, black 81%, transparent);
+  }
+  .fingering.split #fingering {
+    top: calc(var(--start) + var(--space) * 0.62);
+    height: calc(var(--space) * 0.385);
+    width: 100%;
+    mask-image: linear-gradient(transparent, black 22%, black 80%, transparent);
+  }
+  .split #instruction {
+    top: calc(var(--start) + var(--space) * 0.65);
+    left: 50%;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-width: 665px) {
+  .split {
+    --start: calc(90px + max(16px, env(safe-area-inset-top)));
+  }
+}
+@media (max-height: 580px) {
+  .split {
+    --stop: calc(var(--bottom) + 93px);
+  }
+}
+@media (aspect-ratio > 1/1) and (max-height: 650px) {
+  .split.fingering #fingering {
+    top: 34%;
+    height: 41%;
+  }
+  .split.fingering #recital {
+    height: 41%;
+  }
+  .split #instruction {
+    top: min(66%, calc(100% - var(--bottom) - 118px));
   }
 }

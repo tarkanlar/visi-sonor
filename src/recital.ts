@@ -49,10 +49,10 @@ export class Recital {
     movie.playsInline = true
     movie.disablePictureInPicture = true
     movie.setAttribute('aria-hidden', 'true')
-    movie.volume = volume
     movie.src = name + '.mp4'
     document.getElementById('surface')!.before(movie)
     this.video = movie
+    this.volume(volume)
     this.track = track
     this.view(cinema)
     this.strip.hidden = false
@@ -96,7 +96,9 @@ export class Recital {
     }
   }
   volume(value: number) {
-    if (this.video) this.video.volume = value
+    if (!this.video) return
+    this.video.muted = value === 0
+    this.video.volume = value
   }
   stop() {
     if (!this.video) return
@@ -117,7 +119,7 @@ export class Recital {
     // The same clock drives playback and rendering, even after seeking or
     // a stalled video decode. RAF time is deliberately absent here.
     const t = this.video.currentTime
-    if (this.dual) {
+    if (this.dual || document.body.classList.contains('cinema')) {
       const center = concertCenter(t)
       const visible = this.video.clientWidth / (2.4 * this.video.clientHeight)
       this.video.style.objectPosition =

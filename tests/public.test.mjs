@@ -3,15 +3,17 @@ import assert from 'node:assert/strict'
 import { readFile, readdir } from 'node:fs/promises'
 import { chromium } from 'playwright'
 
-test('default distribution is a self-contained synth without private recordings', async () => {
+const magnifico = process.env.VISI_MAGNIFICO === '1'
+test('only the Magnifico release bundles the sampled voice and synced demo files', async () => {
   const dist = new URL('../dist/', import.meta.url)
   const files = await readdir(dist)
-  assert.deepEqual(files.sort(), ['NOTICES.txt', 'index.html'])
+  const movies = magnifico ? ['performance.mp4', 'scene.mp4', 'solo.mp4'] : []
+  assert.deepEqual(files.sort(), ['NOTICES.txt', 'index.html', ...movies])
   const html = await readFile(new URL('index.html', dist), 'utf8')
-  assert.doesNotMatch(
-    html,
-    /<script[^>]+id="(?:sample-bank|recitals)"|<video[^>]+data-source=|data:(?:audio|video)\//,
-  )
+  assert.doesNotMatch(html, /data:(?:audio|video)\//)
+  assert.equal(/<video[^>]+data-source="performance.mp4"/.test(html), magnifico)
+  assert.equal(html.includes('<script id="sample-bank"'), magnifico)
+  assert.equal(html.includes('<script id="recitals"'), magnifico)
   assert.match(html, /WebXR generic hand/)
 })
 
@@ -35,12 +37,20 @@ test(
       return t.skip('WebGL unavailable')
     await page.waitForSelector('body[data-lesson="ready"]')
     await page.locator('#demo').tap()
-    await page.waitForSelector('body.practicing[data-voices="3"]')
+    if (magnifico) {
+      await page.waitForSelector('body.split.fingering[data-recital="solo"]')
+      await page.waitForFunction(() => document.querySelector('#recital')?.currentTime > 0)
+      const film = await page.locator('#recital').boundingBox()
+      const instrument = await page.locator('#surface').boundingBox()
+      assert.ok(film.width >= 380 && film.y < instrument.y)
+    } else {
+      await page.waitForSelector('body.practicing[data-voices="3"]')
+    }
     const bounds = await Promise.all(
       ['#surface', '#fingering', '#instruction'].map((s) => page.locator(s).boundingBox()),
     )
     assert.ok(bounds[0].width >= 380 && bounds[1].width >= 380)
-    assert.ok(bounds[1].y > bounds[0].height * 0.9)
+    assert.ok(bounds[1].y > bounds[0].y + bounds[0].height * 0.7)
     assert.ok(bounds[2].x >= 0 && bounds[2].x + bounds[2].width <= 390)
     await page.locator('#demo').tap()
     assert.equal(await page.locator('#demonstration').isVisible(), false)

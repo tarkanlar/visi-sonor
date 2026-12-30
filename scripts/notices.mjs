@@ -1,4 +1,4 @@
-import { copyFile, readFile, appendFile, writeFile } from 'node:fs/promises'
+import { copyFile, readFile, appendFile, writeFile, stat } from 'node:fs/promises'
 const packages = [
   '@fontsource/cinzel',
   '@fontsource-variable/cormorant-garamond',
@@ -14,12 +14,32 @@ const notices = await Promise.all(
   }),
 )
 notices.push('WebXR generic hand\n\n' + (await readFile('src/lesson/LICENSE-hand.txt', 'utf8')))
+const magnifico = process.argv.includes('--magnifico')
+if (magnifico) {
+  // Fail a release if the local assets are missing, before producing a partial player.
+  for (const name of [
+    'Magnifico.jpg',
+    'original.json',
+    'fingering.json',
+    'performance.mp4',
+    'solo.json',
+    'solo.mp4',
+    'scene.json',
+    'scene.mp4',
+  ]) {
+    const file = await stat('local/' + name)
+    if (!file.isFile() || !file.size) throw Error('Missing Magnifico asset: ' + name)
+  }
+  notices.unshift(
+    'Unofficial Foundation fan instrument. The MIT license covers the code and excludes the Foundation footage, audio, samples and music.',
+  )
+}
 const text = (await readFile('LICENSE', 'utf8')) + '\n' + notices.join('\n\n')
 await writeFile('dist/NOTICES.txt', text)
 await appendFile('dist/index.html', '\n<!--\n' + text.replaceAll('-->', '-- >') + '\n-->\n')
 
 // Explicit opt-in keeps private performances out of standard release builds.
-if (!process.argv.includes('--with-local-media')) process.exit(0)
+if (!magnifico && !process.argv.includes('--with-local-media')) process.exit(0)
 
 // The performance is a local, optional file. A source build without it
 // still provides the model, the full synthesizer and every gesture.

@@ -373,8 +373,7 @@ function demo(full = false, study = false, teach?: typeof practice) {
   unlock()
   orbit.stop()
   demoAt = performance.now()
-  // Give first-time players the illustrated two-hand piece on the Demo button.
-  // The keyboard-only study stays available on Enter and without WebGL.
+  // The recorded solo and the hands share one clock. Lessons sound the instrument directly.
   if (teach && hand) {
     if (cinema) switchView(false)
     lesson = { root, scale, magnet, play: teach }
@@ -392,7 +391,7 @@ function demo(full = false, study = false, teach?: typeof practice) {
       stopDemo()
       if (failed) toast('Unable to play the recording. The instrument is still available.')
     })
-    if (native && !cinema && (!full || hasConcert) && innerWidth >= 900) switchView(false, true)
+    if (field && !cinema && (!full || hasConcert)) switchView(false, true)
   } else if (cinema) {
     film.currentTime = 0
     void film.play().catch(() => switchView(false))
@@ -680,7 +679,7 @@ $('#help').onclick = () => {
 }
 $('#close').onclick = () => help.close()
 help.onclose = () => {
-  if (cinema) void film.play().catch(() => switchView(false))
+  if (cinema && !recital.active) void film.play().catch(() => switchView(false))
 }
 for (const panel of [help, macInfo]) {
   if (!panel) continue
@@ -690,6 +689,14 @@ for (const panel of [help, macInfo]) {
     if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)
       panel.close()
   }
+}
+$('#play-score').onclick = () => {
+  help.close()
+  if (playConcert && hand) demo(false, false, playConcert)
+}
+$('#play-scene').onclick = () => {
+  help.close()
+  demo(true)
 }
 $('#try').onclick = () => {
   help.close()

@@ -45,7 +45,7 @@ test('complete native gesture, playback, haptic opt-out, panic and tuning', asyn
   if (hasOriginal)
     assert.equal(
       await page.locator('.material').first().getAttribute('title'),
-      'Sampled from your clip (4)',
+      'Sampled from Magnifico’s performance (4)',
     )
   const samples = [
     [0.19, 0.5],

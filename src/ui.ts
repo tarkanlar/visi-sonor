@@ -1,6 +1,5 @@
 import './sonor.css'
 import { pumpitLink } from './pumpit'
-import emblem from '../assets/Visi-Sonor.png'
 import {
   AudioLines,
   Download,
@@ -61,8 +60,20 @@ export const qualities = [
   'Bowed strings and breath',
   'Clockwork echoes',
   'Low brass and deep resonance',
-  'Sampled from your clip',
+  'Sampled from Magnifico’s performance',
 ]
+const hasPortrait = import.meta.env.MODE === 'magnifico'
+const portrait = hasPortrait
+  ? import.meta.glob<string>('../local/Magnifico.jpg', {
+      eager: true,
+      query: '?inline',
+      import: 'default',
+    })['../local/Magnifico.jpg']
+  : import.meta.glob<string>('../assets/Visi-Sonor.png', {
+      eager: true,
+      query: '?inline',
+      import: 'default',
+    })['../assets/Visi-Sonor.png']
 const project = 'https://github.com/tarkanlar/visi-sonor'
 function macInfo() {
   return `
@@ -86,7 +97,7 @@ export function makeUI(native: boolean, hasOriginal: boolean) {
     </div>
     <div class="utilities">
       <button id="scene" hidden title="Play with Magnifico (M)" aria-label="Play with Magnifico (M)" aria-pressed="false">
-        <img src="${emblem}" alt="">${icon(Orbit, 21)}<span>Magnifico</span>
+        <img src="${portrait}" alt="">${icon(Orbit, 21)}<span>Magnifico</span>
       </button>
       ${native ? '' : `<button id="get-mac" aria-label="Get the Mac app" title="Play with your Mac trackpad" aria-haspopup="dialog" aria-controls="mac-info">${icons.pad}<span>Mac app</span></button>`}
       <div id="level">${button('mute', 'Mute', icons.volume)}<input type="range" id="volume" min="0" max="100" value="70" aria-label="Volume"></div>
@@ -133,12 +144,12 @@ export function makeUI(native: boolean, hasOriginal: boolean) {
     <input type="range" id="space" value="55" min="0" max="100" aria-label="Space">
   </section>
   <dialog id="guide" class="glass" aria-labelledby="how">
-    <aside><img src="${emblem}" alt="Visi-Sonor instrument icon"><span>Visi-Sonor</span></aside>
+    <aside><img src="${portrait}" alt=""><span>${hasPortrait ? 'Magnifico Giganticus' : 'Visi-Sonor'}</span></aside>
     <article>
     <div class="title"><h2 id="how">Playing the Visi-Sonor</h2>${button('close', 'Close', icon(X))}</div>
     <p>${native ? 'Press <kbd>T</kbd> and place a finger anywhere on your trackpad. There’s no need to click. Press <kbd>Esc</kbd> to get your cursor back.' : 'Touch the field, click and drag, or play the middle row of your keyboard. <a href="${project}#play-on-a-mac" target="_blank" rel="noopener noreferrer">Get the Mac app</a> for direct multi-finger trackpad control.'}</p>
     <div class="tips">
-      ${hasOriginal ? `<div><i>${icon(AudioLines, 17)}</i><span><strong>Original</strong> plays notes sampled from your clip. Press ${key('4')} to return to it from any of the three synth voices.</span></div>` : ''}
+      ${hasOriginal ? `<div><i>${icon(AudioLines, 17)}</i><span><strong>Original</strong> uses sounds sampled from Magnifico’s performance. Press ${key('4')} to select it. Choose <strong>Magnifico</strong> to play over the scene or <strong>Demo</strong> to hear the opening solo.</span></div>` : ''}
       <div><i>↔</i><span><strong>Slide sideways</strong> to bend pitch. Notes settle into your scale with pitch snap on.</span></div>
       <div><i>↕</i><span><strong>Move upward</strong> for a brighter tone. Press into a supported pad to swell a voice.</span></div>
       <div><i>⟳</i><span><strong>Twist two fingers</strong> like a dial. Turn clockwise to open the voice, counterclockwise to soften it. Spread them to widen the harmony.</span></div>
@@ -147,10 +158,10 @@ export function makeUI(native: boolean, hasOriginal: boolean) {
     </div>
     <dl>
       <div id="touch-tip" hidden><dt>Trackpad lesson</dt><dd>${key('B')}</dd></div>
-      <div id="play-score-tip" hidden><dt>Play transcription</dt><dd>${key('P')}</dd></div>
+      <div id="play-score-tip" hidden><dt><button id="play-score">${icon(Play, 12, true)} Play on instrument</button></dt><dd>${key('P')}</dd></div>
       <div id="duet-tip" hidden><dt>Two hands</dt><dd>${key('Shift')} ${key('B')}</dd></div>
       <div id="solo-tip" hidden><dt>Opening solo</dt><dd>${key('Enter')}</dd></div>
-      <div id="scene-tip" hidden><dt>Scene with narration</dt><dd>${key('Enter')} <small>with Shift</small></dd></div>
+      <div id="scene-tip" hidden><dt><button id="play-scene">${icon(Play, 12, true)} Full scene</button></dt><dd>${key('Enter')} <small>with Shift</small></dd></div>
       <div id="film-tip" hidden><dt>Switch to Magnifico</dt><dd>${key('M')}</dd></div>
       <div><dt>Play notes</dt><dd>${key('A')} through ${key('L')}</dd></div>
       <div><dt>Sustain while held</dt><dd>${key('Space')}</dd></div>

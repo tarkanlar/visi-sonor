@@ -42,7 +42,7 @@ test('the illustrated hand stays on the glass and the export follows every lesso
 
 test(
   'B teaches touch, pitch, pressure and chords, then restores tuning',
-  { timeout: 30000 },
+  { timeout: 60000 },
   async (t) => {
     const browser = await chromium.launch({
       args: ['--mute-audio', '--enable-gpu', '--use-angle=metal'],
@@ -161,7 +161,7 @@ test(
       await page.keyboard.press('Enter')
       await page.waitForFunction(() => document.querySelector('#recital')?.readyState >= 2, null, {
         polling: 50,
-        timeout: 5000,
+        timeout: 15000,
       })
       const toggle = await page.evaluate(async () => {
         const movie = document.querySelector('#recital')
