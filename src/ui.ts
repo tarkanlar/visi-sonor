@@ -2,6 +2,8 @@ import './sonor.css'
 import emblem from '../assets/Visi-Sonor.png'
 import {
   AudioLines,
+  Download,
+  ArrowUpRight,
   Hand,
   Orbit,
   ChevronDown,
@@ -60,6 +62,19 @@ export const qualities = [
   'Low brass and deep resonance',
   'Sampled from your clip',
 ]
+const project = 'https://github.com/tarkanlar/visi-sonor'
+function macInfo() {
+  return `
+  <dialog id="mac-info" class="glass" aria-labelledby="mac-heading">
+    <div class="title"><h2 id="mac-heading">Play on your trackpad</h2>${button('close-mac', 'Close Mac download', icon(X))}</div>
+    <p>The Mac app reads your trackpad’s sensors to follow each finger. Tap without clicking, slide to bend a note, or hold a chord with both hands.</p>
+    <p>Open the app and press ${key('T')} to play. Press ${key('Esc')} to get your cursor back.</p>
+    <a id="download-mac" href="${project}/releases/latest/download/Visi-Sonor-macOS-universal.zip">${icon(Download, 18)} Download for Mac</a>
+    <small>macOS 13+ · Apple silicon and Intel</small>
+    <p class="mac-note">This build is ad hoc signed. If macOS blocks it, you can build from source or keep playing here with touch, mouse or keys.</p>
+    <a id="mac-source" href="${project}#build-from-source" target="_blank" rel="noopener noreferrer">Source and build instructions on GitHub ${icon(ArrowUpRight, 15)}</a>
+  </dialog>`
+}
 export function makeUI(native: boolean, hasOriginal: boolean) {
   const voices = hasOriginal ? [3, 0, 1, 2] : [0, 1, 2]
   $('#interface').innerHTML = `
@@ -72,6 +87,7 @@ export function makeUI(native: boolean, hasOriginal: boolean) {
       <button id="scene" hidden title="Play with Magnifico (M)" aria-label="Play with Magnifico (M)" aria-pressed="false">
         <img src="${emblem}" alt="">${icon(Orbit, 21)}<span>Magnifico</span>
       </button>
+      ${native ? '' : `<button id="get-mac" aria-label="Get the Mac app" title="Play with your Mac trackpad" aria-haspopup="dialog" aria-controls="mac-info">${icons.pad}<span>Mac app</span></button>`}
       <div id="level">${button('mute', 'Mute', icons.volume)}<input type="range" id="volume" min="0" max="100" value="70" aria-label="Volume"></div>
       <em></em>
       ${button('help', 'How to play (?)', icon(CircleHelp, 20))}
@@ -118,7 +134,7 @@ export function makeUI(native: boolean, hasOriginal: boolean) {
     <aside><img src="${emblem}" alt="Visi-Sonor instrument icon"><span>Visi-Sonor</span></aside>
     <article>
     <div class="title"><h2 id="how">Playing the Visi-Sonor</h2>${button('close', 'Close', icon(X))}</div>
-    <p>${native ? 'Press <kbd>T</kbd> and place a finger anywhere on your trackpad. There’s no need to click. Press <kbd>Esc</kbd> to get your cursor back.' : 'Touch the field, click and drag, or play the middle row of your keyboard. <a href="https://github.com/tarkanlar/visi-sonor#play-on-a-mac" target="_blank" rel="noopener noreferrer">Get the Mac app</a> for direct multi-finger trackpad control.'}</p>
+    <p>${native ? 'Press <kbd>T</kbd> and place a finger anywhere on your trackpad. There’s no need to click. Press <kbd>Esc</kbd> to get your cursor back.' : 'Touch the field, click and drag, or play the middle row of your keyboard. <a href="${project}#play-on-a-mac" target="_blank" rel="noopener noreferrer">Get the Mac app</a> for direct multi-finger trackpad control.'}</p>
     <div class="tips">
       ${hasOriginal ? `<div><i>${icon(AudioLines, 17)}</i><span><strong>Original</strong> plays notes sampled from your clip. Press ${key('4')} to return to it from any of the three synth voices.</span></div>` : ''}
       <div><i>↔</i><span><strong>Slide sideways</strong> to bend pitch. Notes settle into your scale with pitch snap on.</span></div>
@@ -142,6 +158,7 @@ export function makeUI(native: boolean, hasOriginal: boolean) {
     </dl>
     <button id="try" class="primary">${icon(AudioLines)} ${native ? 'Play trackpad' : 'Play demo'}</button>
   </article></dialog>
+  ${native ? '' : macInfo()}
   <span id="snack" role="status" hidden></span>
   `
 }

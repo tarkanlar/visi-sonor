@@ -60,6 +60,7 @@ const orbit = new Orbit((point) => contact(point, performance.now()))
 const demoIds = new Set<string>()
 const panels = $('#panel')
 const help = $<HTMLDialogElement>('#guide')
+const macInfo = document.querySelector<HTMLDialogElement>('#mac-info')
 const progress = $('#progress div')
 const prompt = $('#prompt')
 const choices = [...document.querySelectorAll<HTMLButtonElement>('.material')]
@@ -553,7 +554,8 @@ canvas.onlostpointercapture = (e) => {
 canvas.oncontextmenu = (e) => e.preventDefault()
 const keyboard = 'ASDFGHJKL'
 window.addEventListener('keydown', (event) => {
-  if (event.metaKey || event.altKey || event.ctrlKey || event.repeat || help.open) return
+  if (event.metaKey || event.altKey || event.ctrlKey || event.repeat || help.open || macInfo?.open)
+    return
   const key = event.code.replace(/^(Key|Digit)/, '')
   if (key === 'Escape') {
     if (!panels.hidden) settings(false)
@@ -661,6 +663,13 @@ $('#erase').onclick = () => {
 }
 $('#demo').onclick = (event) =>
   demo(event.shiftKey, event.altKey, !hasSolo && !event.altKey ? duet : undefined)
+if (macInfo) {
+  $('#get-mac').onclick = () => {
+    panic()
+    macInfo.showModal()
+  }
+  $('#close-mac').onclick = () => macInfo.close()
+}
 $('#help').onclick = () => {
   panic()
   if (cinema) film.pause()
@@ -670,11 +679,13 @@ $('#close').onclick = () => help.close()
 help.onclose = () => {
   if (cinema) void film.play().catch(() => switchView(false))
 }
-help.onclick = (e) => {
-  if (e.target === help) {
-    const b = help.getBoundingClientRect()
+for (const panel of [help, macInfo]) {
+  if (!panel) continue
+  panel.onclick = (e) => {
+    if (e.target !== panel) return
+    const b = panel.getBoundingClientRect()
     if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)
-      help.close()
+      panel.close()
   }
 }
 $('#try').onclick = () => {

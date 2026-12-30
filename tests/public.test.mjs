@@ -49,3 +49,34 @@ test(
     assert.deepEqual(errors, [])
   },
 )
+
+test('browser links to the standalone app and pauses keyboard notes while the download dialog is open', async (t) => {
+  const browser = await chromium.launch({ args: ['--mute-audio', '--disable-webgl'] })
+  t.after(() => browser.close())
+  const page = await browser.newPage()
+  await page.goto(new URL('../dist/index.html', import.meta.url).href)
+  for (const width of [375, 390, 820, 1440]) {
+    await page.setViewportSize({ width, height: 780 })
+    const opener = page.getByRole('button', { name: 'Get the Mac app' })
+    await opener.click()
+    const info = page.getByRole('dialog', { name: 'Play on your trackpad' })
+    assert.ok(await info.isVisible())
+    const link = info.locator('#download-mac')
+    assert.equal(
+      await link.getAttribute('href'),
+      'https://github.com/tarkanlar/visi-sonor/releases/latest/download/Visi-Sonor-macOS-universal.zip',
+    )
+    assert.equal(
+      await info.locator('#mac-source').getAttribute('href'),
+      'https://github.com/tarkanlar/visi-sonor#build-from-source',
+    )
+    await page.keyboard.down('a')
+    assert.equal(await page.locator('body').getAttribute('data-voices'), '0')
+    await page.keyboard.up('a')
+    await page.keyboard.press('Escape')
+    assert.equal(await info.isVisible(), false)
+  }
+  await page.keyboard.down('a')
+  assert.equal(await page.locator('body').getAttribute('data-voices'), '1')
+  await page.keyboard.up('a')
+})

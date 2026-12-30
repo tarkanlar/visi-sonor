@@ -15,3 +15,5 @@ mac/.check.*/
 *.zip
 *.f32
 .venv/
+
+.cloudflare/

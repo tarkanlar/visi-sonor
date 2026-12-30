@@ -2,7 +2,7 @@
 
 Play a version of Magnifico’s instrument from *Foundation* on your Mac trackpad. Put two fingers down, twist them like a dial, then sweep a third finger between them to pluck a note. The brass keys, light trails and sound respond together.
 
-**[Play in your browser](https://tarkanlar.github.io/visi-sonor/)** · **[Download for Mac](https://github.com/tarkanlar/visi-sonor/releases/latest/download/Visi-Sonor-macOS-universal.zip)** · [Build from source](#build-from-source)
+**[Play in your browser](https://visi-sonor.pumpit.app/)** · **[Download for Mac](https://github.com/tarkanlar/visi-sonor/releases/latest/download/Visi-Sonor-macOS-universal.zip)** · [Build from source](#build-from-source)
 
 ![The Visi-Sonor's animated hands playing a chord beside the glowing instrument](docs/duet.jpg)
 

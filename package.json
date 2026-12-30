@@ -3,9 +3,11 @@
   "private": true,
   "description": "A playable Visi-Sonor for Mac trackpads, touchscreens and keyboards.",
   "repository": "github:tarkanlar/visi-sonor",
+  "homepage": "https://visi-sonor.pumpit.app/",
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "deploy": "npm test && node scripts/site.mjs && cf deploy release/site",
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build && node scripts/notices.mjs",
     "mac": "npm run build && bash mac/build.sh",
