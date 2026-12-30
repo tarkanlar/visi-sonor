@@ -80,3 +80,39 @@ test('browser links to the standalone app and pauses keyboard notes while the do
   assert.equal(await page.locator('body').getAttribute('data-voices'), '1')
   await page.keyboard.up('a')
 })
+
+test('Pumpit sits below the playable field and keeps keyboard link activation', async (t) => {
+  const browser = await chromium.launch({ args: ['--mute-audio', '--disable-webgl'] })
+  t.after(() => browser.close())
+  const page = await browser.newPage({ reducedMotion: 'reduce' })
+  await page.goto(new URL('../dist/index.html', import.meta.url).href)
+  const link = page.getByRole('link', { name: /Visit pumpit\.app/ })
+  assert.equal(await link.getAttribute('href'), 'https://pumpit.app/')
+  assert.equal(await link.getAttribute('target'), '_blank')
+  assert.equal(await link.locator('.emblem').isVisible(), false)
+  for (const [width, height] of [
+    [320, 568],
+    [390, 844],
+    [844, 390],
+    [1440, 860],
+  ]) {
+    await page.setViewportSize({ width, height })
+    const [surface, footer, banner] = await Promise.all(
+      ['#surface', 'footer', '#pumpit'].map((s) => page.locator(s).boundingBox()),
+    )
+    assert.ok(footer.y + footer.height <= banner.y)
+    assert.ok(Math.abs(surface.y + surface.height - banner.y) < 1)
+    assert.ok(Math.abs(banner.y + banner.height - height) < 1)
+    assert.equal(banner.width, width)
+  }
+  // Keep this check offline, but exercise the real browser default action for Enter.
+  await link.evaluate((a) =>
+    a.addEventListener('click', (e) => {
+      e.preventDefault()
+      a.dataset.activated = 'yes'
+    }),
+  )
+  await link.press('Enter')
+  assert.equal(await link.getAttribute('data-activated'), 'yes')
+  assert.equal(await page.locator('#demo').innerText(), 'Demo')
+})

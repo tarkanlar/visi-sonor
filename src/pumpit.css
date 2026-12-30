@@ -1,0 +1,99 @@
+body:not(.native) {
+  --strip: clamp(44px, 6.8dvh, 62px);
+  --inset: env(safe-area-inset-bottom, 0px);
+  position: relative;
+  height: calc(100dvh - var(--strip) - var(--inset));
+}
+#pumpit {
+  --mark: min(40px, calc(var(--strip) * 0.74));
+  position: fixed;
+  inset: auto 0 0;
+  height: calc(var(--strip) + var(--inset));
+  padding-bottom: var(--inset);
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse 205px 95% at 50% 0%, #d88c3921, transparent),
+    radial-gradient(ellipse 68% 130% at 50% 100%, #15504b45, transparent), #030d0e;
+}
+#pumpit::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #73ebd634, #ffdb9c78, #73ebd634, transparent);
+}
+#pumpit canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: var(--strip);
+  pointer-events: none;
+}
+#pumpit a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  color: #e9cf9f;
+  text-decoration: none;
+  pointer-events: auto;
+  touch-action: manipulation;
+  outline-offset: -2px;
+  border-radius: 9px;
+}
+#pumpit a:hover,
+#pumpit a:focus-visible {
+  color: #fff2cf;
+  filter: drop-shadow(0 0 8px #8ef9e353);
+}
+#pumpit strong {
+  color: #fffaf0;
+  font:
+    800 calc(var(--mark) * 0.58)/1 Manrope,
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+#pumpit .emblem {
+  width: var(--mark);
+  height: var(--mark);
+}
+#pumpit .wordmark {
+  display: block;
+  overflow: hidden;
+  height: calc(var(--mark) * 0.86);
+  width: calc(var(--mark) * 2.61);
+}
+#pumpit .wordmark img {
+  height: 100%;
+  max-width: none;
+  transform: translateX(-24.6%);
+}
+#pumpit svg {
+  margin-left: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #pumpit svg {
+    transition: transform 220ms ease;
+  }
+  #pumpit a:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pumpit .emblem {
+    display: none;
+  }
+  #pumpit .wordmark {
+    width: auto;
+  }
+  #pumpit .wordmark img {
+    transform: none;
+  }
+}
+@media (max-height: 500px) {
+  body:not(.native) {
+    --strip: 35px;
+    --bottom: 10px;
+  }
+}

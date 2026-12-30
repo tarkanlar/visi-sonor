@@ -1,4 +1,5 @@
 import './sonor.css'
+import { pumpitLink } from './pumpit'
 import emblem from '../assets/Visi-Sonor.png'
 import {
   AudioLines,
@@ -120,6 +121,7 @@ export function makeUI(native: boolean, hasOriginal: boolean) {
       <div id="take" hidden><span id="length"></span>${button('loop', 'Play loop (Shift+L)', icons.repeat)}${button('erase', 'Clear loop', icon(Trash2, 16))}</div>
     </div>
   </footer>
+  ${native ? '' : pumpitLink(icon(ArrowUpRight, 16))}
   <div id="progress"><div></div></div>
   <section id="panel" class="glass" hidden aria-label="Tuning">
     <div class="title"><h2>Tuning</h2>${button('close-settings', 'Close tuning', icon(X, 18))}</div>

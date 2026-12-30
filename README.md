@@ -56,6 +56,8 @@ open Visi-Sonor.app
 
 `npm run mac` builds for the current Mac. Use `npm run mac:universal` for both architectures. For the browser, use `npm run dev` or `npm run build` to create a standalone `dist/index.html`.
 
+The hosted website uses Pumpit artwork separate from the MIT-licensed code. `npm run deploy` includes `pumpit-motion.svg` and `pumpit-lockup.svg` from `local/brand/` when available. Other builds display the website link as text in the browser.
+
 The standard build ignores `local/`. An optional developer target, `npm run mac:local`, can load personal recordings and analysis data prepared in the formats described in [scripts/notices.mjs](scripts/notices.mjs). This embeds the provided media in the app. Keep such builds private unless you have permission to distribute those files.
 
 ## Tests

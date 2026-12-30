@@ -31,6 +31,7 @@ test('complete native gesture, playback, haptic opt-out, panic and tuning', asyn
     }
   })
   await page.goto(file)
+  assert.equal(await page.locator('#pumpit').count(), 0)
   const advance = (ms) => page.evaluate((ms) => window.advance(ms), ms)
   const state = () => page.evaluate(() => ({ ...document.body.dataset, ticks: window.ticks }))
   const press = (key) => page.keyboard.press(key)

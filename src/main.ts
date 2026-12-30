@@ -9,6 +9,7 @@ import { gestures, duration } from './demo'
 import { Recital, hasSolo, hasScene, hasConcert, playConcert } from './recital'
 import { createLesson, duet, practice, type HandPlayer, type Motion } from './lesson/index.js'
 import { Strummer } from './strings'
+import { createBannerRenderer } from './pumpit'
 
 type Channel = { postMessage: (active: boolean) => void }
 declare global {
@@ -25,6 +26,7 @@ const body = document.body
 body.classList.toggle('native', native)
 const sound = new VelaSound()
 makeUI(native, sound.hasOriginal)
+const drawBanner = createBannerRenderer()
 const canvas = $<HTMLCanvasElement>('#surface')
 const haptics = document.querySelector<HTMLInputElement>('#haptics')
 const dial = new Rotation()
@@ -563,6 +565,7 @@ window.addEventListener('keydown', (event) => {
     return
   }
   if (
+    (key === 'Enter' && event.target instanceof HTMLAnchorElement) ||
     event.target instanceof HTMLSelectElement ||
     (!panels.hidden && event.target instanceof HTMLInputElement)
   )
@@ -803,10 +806,12 @@ function frame(now: number) {
       playing.push(...score.stars)
       pulls.push(...score.stars)
     }
+    const level = Math.max(sound.level(), score?.level ?? 0)
+    drawBanner?.(now, level)
     field?.draw(
       now,
       playing,
-      Math.max(sound.level(), score?.level ?? 0),
+      level,
       Math.max(options.spread, score?.spread ?? 0),
       pulls,
       hands.size >= 2 ? options.twist : (score?.turn ?? options.twist),
