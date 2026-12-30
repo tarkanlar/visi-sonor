@@ -1,0 +1,683 @@
+@font-face {
+  font-family: Cinzel;
+  font-weight: 500;
+  src: url('@fontsource/cinzel/files/cinzel-latin-500-normal.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Cormorant;
+  font-weight: 300 700;
+  src: url('@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2')
+    format('woff2');
+  font-display: swap;
+}
+:root {
+  --gold: #e5c28b;
+  --ink: #061010;
+  --accent: #96f3dd;
+  --edge: #f3dbaf34;
+  --glass: #0a100f6b;
+  color: #f9f2e6;
+  background: var(--ink);
+}
+body {
+  isolation: isolate;
+  height: 100dvh;
+  width: 100%;
+}
+#cinema {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.cinema #surface {
+  mix-blend-mode: screen;
+}
+.cinema #fade {
+  background: linear-gradient(
+    to bottom,
+    #010909df,
+    transparent 27%,
+    transparent 56%,
+    #041111a4 79%,
+    #030a0bf5 98%
+  );
+}
+#fade {
+  background: linear-gradient(
+    to bottom,
+    #020909ba,
+    transparent 23%,
+    transparent 66%,
+    #040e0f98 81%,
+    #040c0ee0 98%
+  );
+}
+h1 {
+  font:
+    500 clamp(20px, 2vw, 31px)/1 Cinzel,
+    serif;
+  letter-spacing: 0.104em;
+  gap: 14px;
+  color: #f5dfb5;
+  text-transform: uppercase;
+}
+h1 svg {
+  color: #e4be7c;
+  width: clamp(36px, 3.4vw, 52px);
+}
+#colors {
+  background: none;
+  border: none;
+  border-radius: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  gap: clamp(18px, 2.55vw, 58px);
+  padding: 0;
+}
+#colors button {
+  position: relative;
+  border-radius: 0;
+  font:
+    500 14px/1 Cinzel,
+    serif;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  padding: 0 2px;
+  color: #c1beb2;
+  height: 44px;
+  box-shadow: none;
+  background: none;
+}
+#colors button:hover,
+#colors button[aria-pressed='true'] {
+  color: #ffe1aa;
+}
+#colors button:before,
+#colors button:after {
+  opacity: 0;
+  position: absolute;
+  content: '';
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #f4c177, transparent);
+  transition: opacity 0.4s;
+}
+#colors button[aria-pressed='true']:after {
+  width: 5px;
+  height: 5px;
+  bottom: -1px;
+  left: calc(50% - 3px);
+  transform: rotate(45deg);
+  background: #f6d695;
+  box-shadow: 0 0 9px #ffb655;
+}
+#colors button[aria-pressed='true']:before,
+#colors button[aria-pressed='true']:after {
+  opacity: 1;
+}
+.material i {
+  display: none;
+}
+button,
+.utilities button {
+  color: #f3e4ce;
+}
+#scene {
+  width: auto;
+  border: 1px solid var(--edge);
+  padding-right: 14px;
+  padding-left: 4px;
+  gap: 8px;
+  height: 38px;
+  font-size: 13px;
+  font-weight: 550;
+  margin-right: clamp(4px, 1vw, 18px);
+  background: #080f0e73;
+}
+#scene img {
+  display: block;
+  width: 29px;
+  height: 29px;
+  border-radius: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  box-shadow: 0 0 0 1px #fbc47885;
+}
+#scene svg,
+.cinema #scene img {
+  display: none;
+}
+.cinema #scene svg {
+  display: block;
+  margin: 0 4px;
+  color: var(--gold);
+}
+#scene:hover {
+  border-color: var(--gold);
+}
+input[type='range'] {
+  --paint: linear-gradient(90deg, #e4c893 var(--v), #f9f0e233 var(--v));
+}
+input[type='range']::-webkit-slider-thumb {
+  background: #ffe0ad;
+}
+#record,
+#settings,
+#demo,
+#take,
+#arm,
+#try {
+  border-radius: 9px;
+}
+#settings,
+#record,
+#take,
+#demo,
+#arm[aria-pressed='true'] {
+  background-color: #14191775;
+  border-color: #d4c39349;
+  color: #f2ead8;
+}
+#arm[aria-pressed='true'] {
+  box-shadow: 0 0 20px #73f8ce13 inset;
+  border-color: var(--accent);
+}
+#arm[aria-pressed='false'],
+#arm:not([aria-pressed]),
+#try {
+  background: linear-gradient(118deg, #f9e7bf, #e6bb7e);
+  color: #241906;
+  box-shadow:
+    0 0 30px #eeba6123,
+    0 1px 1px #fff9 inset;
+}
+#arm:hover,
+#try:hover {
+  filter: brightness(1.15);
+}
+#settings,
+#record {
+  font-size: 13px;
+}
+#settings svg {
+  color: var(--gold);
+}
+#settings svg:last-child {
+  color: #e9d8bd;
+}
+#pitch .tick {
+  color: #d5d1bb;
+  font-weight: 500;
+  opacity: 0.72;
+}
+#pitch .tick.root {
+  color: #ffdfa7;
+  opacity: 1;
+}
+.tick:before {
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(12.5% - 0.5px),
+    #e3d0a351 calc(12.5% - 0.5px) calc(12.5% + 0.5px),
+    transparent calc(12.5% + 0.5px) 25%
+  );
+}
+.tick:after {
+  background: #cfb89299;
+}
+.tick.root:after {
+  background: #eec889;
+}
+#pitch .tick.lit {
+  color: var(--accent);
+  opacity: 1;
+}
+#pitch .tick.lit:after {
+  background: var(--accent);
+}
+.note {
+  background: #09151370;
+  border-color: #d4e9d8a8;
+  border-radius: 6px;
+  color: #ffffec;
+}
+#snack,
+.glass {
+  background-color: #0a1313f2;
+  border: 1px solid #e9c88e4b;
+  color: #fff6e4;
+  border-radius: 15px;
+}
+#snack {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+#guide {
+  width: min(850px, 95%);
+  max-height: min(94dvh, 816px);
+  padding: 0;
+  text-align: left;
+  overflow: hidden;
+}
+#guide[open] {
+  display: grid;
+  grid-template-columns: 41% 59%;
+}
+#guide aside {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #213634, #050c0c 72%);
+}
+#guide a {
+  color: #ffdda7;
+  text-underline-offset: 3px;
+}
+#guide aside img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+#guide aside span {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  left: 0;
+  padding: 88px 12px 28px;
+  text-align: center;
+  letter-spacing: 0.085em;
+  color: #ffdda7;
+  font:
+    500 16px/1.4 Cinzel,
+    serif;
+  background: linear-gradient(transparent, #050c0c);
+}
+#guide article {
+  min-height: 0;
+  max-height: min(93dvh, 810px);
+  overflow: auto;
+  padding: 24px 29px;
+}
+#guide p,
+.tips,
+dd,
+#prompt,
+kbd,
+output {
+  color: #d6d6c9;
+}
+h2,
+#guide h2 {
+  font:
+    550 29px/1.15 Cormorant,
+    serif;
+  color: #ffdfad;
+}
+#guide .tips i {
+  color: var(--gold);
+}
+#guide .tips strong {
+  color: #fff9e9;
+}
+#guide::backdrop {
+  background: #020707bd;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+#guide dl > div {
+  min-height: 26px;
+}
+#guide .tips {
+  gap: 10px;
+}
+#guide .title {
+  margin-bottom: 8px;
+}
+#guide .title button {
+  min-width: 36px;
+}
+@media (max-width: 1210px) {
+  #volume {
+    display: none;
+  }
+  .utilities em {
+    margin: 0 3px;
+  }
+  #colors {
+    gap: 20px;
+  }
+  #colors button {
+    font-size: 13px;
+  }
+  #scene {
+    margin-right: 3px;
+  }
+}
+@media (max-width: 955px) {
+  #scene span {
+    display: none;
+  }
+  #scene {
+    padding: 3px;
+    border-radius: 99px;
+  }
+  #colors {
+    gap: 14px;
+  }
+  .utilities {
+    gap: 3px;
+  }
+  .utilities em {
+    display: none;
+  }
+  h1 {
+    gap: 8px;
+    font-size: 19px;
+  }
+}
+@media (max-width: 765px) {
+  h1 {
+    font-size: 0;
+  }
+  #guide[open] {
+    display: block;
+    width: min(485px, 95%);
+    overflow-y: auto;
+  }
+  #guide article {
+    max-height: none;
+    padding: 15px;
+  }
+  #guide aside {
+    height: 140px;
+  }
+  #guide aside img {
+    object-position: center;
+    height: 112px;
+  }
+  #guide aside span {
+    padding: 20px 0 9px;
+    font-size: 13px;
+  }
+  #colors button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 660px) {
+  #colors {
+    position: absolute;
+    top: 54px;
+    left: 50%;
+    transform: translateX(-50%);
+    gap: clamp(8px, 3vw, 22px);
+  }
+  .utilities {
+    grid-column: 3;
+  }
+  h1 {
+    font-size: 15px;
+  }
+  #scene img {
+    width: 23px;
+    height: 23px;
+  }
+  #level {
+    display: none;
+  }
+}
+
+#arm {
+  transition: box-shadow 0.2s;
+}
+#arm[aria-pressed='true'] {
+  color: #f9f2e6;
+  background: #0b1a1ac4;
+}
+#prompt:not(:empty) {
+  padding: 1px 13px;
+  border-radius: 8px;
+  background: #031213b8;
+  color: #f0eddd;
+}
+
+#recital {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  object-fit: cover;
+}
+body[data-recital] :is(#prompt, #pitch) {
+  display: none;
+}
+#score {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: calc(var(--bottom) + 81px);
+  display: flex;
+  gap: 21px;
+  align-items: center;
+  color: #f9dab0;
+  font:
+    500 13px Cinzel,
+    serif;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+#score[hidden] {
+  display: none;
+}
+#score div {
+  flex: 1;
+  position: relative;
+  height: 36px;
+}
+#score output {
+  color: #cde0da;
+  font:
+    500 13px DM,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+#score svg,
+#score input {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  margin: 0;
+}
+#score svg {
+  stroke: #ebfdf44a;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+#score svg + svg {
+  stroke: var(--accent);
+  clip-path: inset(0 calc(100% - var(--played)) 0 0);
+}
+#score input {
+  opacity: 0;
+  cursor: pointer;
+}
+#score div:has(:focus-visible) {
+  outline: 1px solid var(--gold);
+  outline-offset: 3px;
+}
+@media (max-height: 580px) {
+  #score {
+    bottom: calc(var(--bottom) + 59px);
+  }
+}
+@media (max-width: 630px) {
+  #score span {
+    display: none;
+  }
+}
+#score #split {
+  font:
+    550 13px DM,
+    sans-serif;
+  color: #e0e8e4;
+  border: 1px solid #efcf963b;
+  border-radius: 8px;
+  padding: 0 12px;
+  height: 34px;
+  background: #04101162;
+  letter-spacing: 0.01em;
+}
+#score #split svg {
+  position: static;
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.65;
+}
+#score #split[aria-pressed='true'] {
+  background: #86e6d41c;
+  border-color: #86e6d46b;
+  color: #a1f3de;
+}
+.split #surface {
+  left: auto;
+  width: 62%;
+  mask-image: linear-gradient(to right, transparent, black 14%);
+}
+.split #recital {
+  width: 47%;
+  filter: saturate(1.04) brightness(1.09);
+}
+@media (max-width: 455px) {
+  #score output {
+    display: none;
+  }
+}
+#demonstration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#fingering {
+  position: absolute;
+  left: 0;
+  top: 40%;
+  width: 42%;
+  height: 46%;
+  mask-image: linear-gradient(transparent, black 14%, black 80%, transparent);
+}
+.fingering.split #recital {
+  height: 48%;
+  mask-image: linear-gradient(black 82%, transparent);
+}
+.fingering.split #fingering {
+  mask-image:
+    linear-gradient(transparent, black 15%, black 82%, transparent),
+    linear-gradient(to left, transparent, black 13%);
+  mask-composite: intersect;
+}
+#instruction {
+  position: absolute;
+  left: 69.5%;
+  top: 74%;
+  transform: translate(-50%, -50%);
+  font:
+    550 clamp(14px, 1.42vw, 27px)/1.2 DM,
+    sans-serif;
+  color: #fff2d8;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px black;
+}
+#score #show-hand {
+  background: #07191663;
+  border: 1px solid #dfcc9b5c;
+  color: #e9e2d2;
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+}
+#score #show-hand[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: #a1f3de9c;
+  background: #86e6d41c;
+}
+#score #show-hand svg {
+  position: static;
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.practicing #surface {
+  left: auto;
+  width: 61%;
+  mask-image: linear-gradient(to right, transparent, black 13%);
+}
+.practicing #fingering {
+  top: 10%;
+  width: 47%;
+  height: 80%;
+  mask-image:
+    linear-gradient(transparent, black 16%, black 84%, transparent),
+    linear-gradient(to left, transparent, black 15%);
+  mask-composite: intersect;
+}
+.practicing :is(#scene, #prompt, #pitch) {
+  visibility: hidden;
+}
+.practicing #instruction {
+  top: 79%;
+}
+@media (max-height: 650px) {
+  #instruction {
+    top: 68%;
+  }
+  .practicing #instruction {
+    top: 74%;
+  }
+}
+@media (max-width: 770px) {
+  #score {
+    gap: 9px;
+  }
+  #score > span {
+    display: none;
+  }
+}
+
+/* Stack the two live WebGL views when a split screen would clip the hands. */
+@media (max-aspect-ratio: 1/1) {
+  .practicing #surface {
+    inset: 5% 0 auto;
+    width: 100%;
+    height: 49%;
+    mask-image: linear-gradient(transparent, black 18%, black 82%, transparent);
+  }
+  .practicing #fingering {
+    top: 50%;
+    width: 100%;
+    height: 38%;
+    mask-image: linear-gradient(transparent, black 19%, black 81%, transparent);
+  }
+  .practicing #instruction {
+    left: 50%;
+    top: 51%;
+    max-width: 94vw;
+    text-align: center;
+    white-space: normal;
+    width: max-content;
+  }
+}

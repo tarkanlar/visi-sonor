@@ -1,0 +1,17 @@
+.DS_Store
+.env*
+node_modules/
+dist/
+release/
+local/
+Social/
+*.app/
+mac/.build.*/
+mac/.check.*/
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.zip
+*.f32
+.venv/

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"
+    />
+    <title>Visi-Sonor</title>
+    <meta
+      name="description"
+      content="Play the Visi-Sonor with your fingers, mouse or keyboard. Slide to bend pitch and twist to change the sound."
+    />
+    <meta name="theme-color" content="#070710" />
+  </head>
+  <body data-armed="false" data-voices="0">
+    <video
+      id="cinema"
+      disablepictureinpicture
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      hidden
+      aria-hidden="true"
+    ></video>
+    <canvas
+      id="surface"
+      aria-label="Visi-Sonor playing surface. Drag sideways for pitch and upwards for brightness."
+      role="application"
+    ></canvas>
+    <div id="fallback" hidden></div>
+    <div id="markers" aria-hidden="true"></div>
+    <div id="fade"></div>
+    <div id="interface"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
