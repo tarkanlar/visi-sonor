@@ -701,9 +701,12 @@ body[data-recital] :is(#prompt, #pitch) {
   border-color: #ffdda6a6;
 }
 #mac-info {
-  width: min(435px, 93vw);
+  width: min(466px, 93vw);
   max-height: 88dvh;
   overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-user-select: text;
+  user-select: text;
   padding: clamp(18px, 4vw, 28px);
   background: linear-gradient(145deg, #13292b, #071112 73%);
 }
@@ -713,11 +716,12 @@ body[data-recital] :is(#prompt, #pitch) {
 }
 #mac-info h2 {
   font:
-    650 clamp(21px, 4vw, 26px) DM,
+    650 clamp(19px, 5.75vw, 26px) DM,
     sans-serif;
   letter-spacing: -0.04em;
 }
-#mac-info p {
+#mac-info p,
+#mac-info ol {
   color: #e0e5de;
   font:
     450 15px/1.5 DM,
@@ -726,7 +730,7 @@ body[data-recital] :is(#prompt, #pitch) {
 }
 #mac-info a {
   display: flex;
-  gap: 9px;
+  gap: 6px;
   align-items: center;
   justify-content: center;
   color: var(--gold);
@@ -743,6 +747,7 @@ body[data-recital] :is(#prompt, #pitch) {
   color: #201805;
   background: linear-gradient(115deg, #ffebc7, #efc68c);
   font-weight: 720;
+  gap: 9px;
 }
 #mac-info small {
   display: block;
@@ -750,16 +755,49 @@ body[data-recital] :is(#prompt, #pitch) {
   margin-top: 10px;
   color: #e1d1b9;
 }
-#mac-info .mac-note {
-  border-top: 1px solid #ddd8bd26;
-  padding-top: 15px;
-  margin: 20px 0 12px;
-  color: #adbdba;
+#mac-info ol {
+  padding-left: 1.4em;
+  margin: 22px 0 18px;
+}
+#mac-info li {
+  padding-left: 4px;
+  margin: 9px 0;
+}
+#mac-info li::marker {
+  color: var(--gold);
+  font-weight: 700;
+}
+#mac-info strong {
+  color: #fff6e4;
+}
+#mac-info details {
+  border-block: 1px solid #ddd8bd26;
+  font-size: 14px;
+}
+#mac-info summary {
+  padding: 14px 0;
+  color: #a7e8dc;
+  font-weight: 620;
+  cursor: pointer;
+}
+#mac-info details p {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+#mac-info details a {
+  justify-content: flex-start;
+  padding: 2px 0 15px;
+}
+#mac-info .mac-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: 12px;
   font-size: 13px;
 }
-#mac-source {
-  font-size: 13px;
-  text-align: center;
+#mac-info .mac-links a {
+  padding: 6px 0;
 }
 @media (min-width: 666px) and (max-width: 955px), (max-width: 380px) {
   #get-mac {

@@ -666,11 +666,22 @@ $('#erase').onclick = () => {
 $('#demo').onclick = (event) =>
   demo(event.shiftKey, event.altKey, !hasSolo && !event.altKey ? duet : undefined)
 if (macInfo) {
-  $('#get-mac').onclick = () => {
+  const openMac = () => {
+    if (macInfo.open) return
+    if (help.open) help.close()
     panic()
     macInfo.showModal()
   }
+  $('#get-mac').onclick = openMac
   $('#close-mac').onclick = () => macInfo.close()
+  macInfo.onclose = () => {
+    if (location.hash === '#mac') history.replaceState(history.state, '', location.href.split('#')[0])
+  }
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#mac') openMac()
+    else if (macInfo.open) macInfo.close()
+  })
+  if (location.hash === '#mac') openMac()
 }
 $('#help').onclick = () => {
   panic()

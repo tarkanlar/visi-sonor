@@ -13,6 +13,7 @@ mac/.check.*/
 *.wav
 *.mp3
 *.zip
+*.dmg
 *.f32
 .venv/
 

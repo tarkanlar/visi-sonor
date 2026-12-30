@@ -2,13 +2,13 @@
 
 Play a version of Magnifico’s instrument from *Foundation* on your Mac trackpad. Put two fingers down, twist them like a dial, then sweep a third finger between them to pluck a note. The brass keys, light trails and sound respond together.
 
-**[Play in your browser](https://visi-sonor.pumpit.app/)** · **[Download for Mac](https://github.com/tarkanlar/visi-sonor/releases/latest/download/Visi-Sonor-macOS-universal.zip)** · [Build from source](#build-from-source)
+**[Play in your browser](https://visi-sonor.pumpit.app/)** · **[Download for Mac](https://github.com/tarkanlar/visi-sonor/releases/latest/download/Visi-Sonor.dmg)** · [Mac setup](#play-on-a-mac) · [Build from source](#build-from-source)
 
 ![The Visi-Sonor's animated hands playing a chord beside the glowing instrument](docs/duet.jpg)
 
 ## Try the demo
 
-The [website](https://visi-sonor.pumpit.app/) and [Mac app](https://github.com/tarkanlar/visi-sonor/releases/latest/download/Visi-Sonor-macOS-universal.zip) start on **Original**, a playable voice sampled from Magnifico’s performance in *Foundation*. Select **Magnifico** to play over the scene with your own notes. Select **Instrument** to return to the 3D view.
+The [website](https://visi-sonor.pumpit.app/) and [Mac app](https://visi-sonor.pumpit.app/#mac) start on **Original**, a playable voice sampled from Magnifico’s performance in *Foundation*. Select **Magnifico** to play over the scene with your own notes. Select **Instrument** to return to the 3D view.
 
 - **Demo** plays the recorded opening solo. In the 3D view, the scene, light trails and animated hands follow the same clock. Switch views, scrub or play along without restarting.
 - **Shift+Enter** plays the longer scene. **P** plays the same part through the instrument using the selected voice. On a touchscreen, open **?** and choose **Full scene** or **Play on instrument**.
@@ -18,12 +18,15 @@ In a browser, drag on the instrument, touch the screen or play the middle row of
 
 ## Play on a Mac
 
-The [universal download](https://github.com/tarkanlar/visi-sonor/releases/latest) targets macOS 13 or later on Apple silicon and Intel. Unzip it and open **Visi-Sonor.app**. The app is ad hoc signed and has no Apple notarization. If macOS blocks the download, you can build it locally below or play in your browser.
+Requires macOS 13 or later on Apple silicon or Intel. The [ZIP](https://github.com/tarkanlar/visi-sonor/releases/latest/download/Visi-Sonor-macOS-universal.zip) contains the same app.
 
-1. Press **T** in the focused app. The cursor hides. Touch the pad anywhere without clicking.
-2. Hold a finger near the left edge for bass. Play higher notes with your right hand.
-3. Glide sideways to bend pitch. Move toward the keyboard to brighten the tone.
-4. Press **Esc** to release the trackpad and silence the instrument.
+1. [Download Visi-Sonor.dmg](https://github.com/tarkanlar/visi-sonor/releases/latest/download/Visi-Sonor.dmg), open it and drag **Visi-Sonor** to **Applications**.
+2. Open **Visi-Sonor** from Applications.
+3. Press **T** to play. Touch the trackpad anywhere without clicking. Press **Esc** to get your cursor back.
+
+**If macOS can’t verify Visi-Sonor**, the app is ad hoc signed and Apple hasn’t notarized it. Only proceed if you trust this download. After trying to open it, go to **System Settings → Privacy & Security**, find Visi-Sonor, choose **Open Anyway** if available and confirm. Stop if macOS reports damage or malware. See [Apple’s guide to opening apps](https://support.apple.com/en-us/102445).
+
+Hold a finger near the left edge for bass and play higher notes with your right hand. Glide sideways to bend pitch. Move toward the keyboard to brighten the tone.
 
 The app processes touches on your Mac. The optional private MultitouchSupport framework provides contact area and pressure signals on compatible devices. Pressure is an estimate and some devices share the reading between fingers. The AppKit fallback uses a fixed intensity. System gestures and hardware affect how many touches register.
 
@@ -59,6 +62,8 @@ open Visi-Sonor.app
 ```
 
 `npm run mac` builds for the current Mac. Use `npm run mac:universal` for both architectures. For the browser, use `npm run dev` or `npm run build` to create a standalone `dist/index.html`.
+
+To package the universal app as a disk image, run `bash mac/dmg.sh` with `uvx` installed. It uses `dmgbuild` 2.0.0, checks both architectures and their ad hoc signatures, and verifies `release/Visi-Sonor.dmg` after mounting it.
 
 The hosted website uses Pumpit artwork separate from the MIT-licensed code. `npm run deploy` includes `pumpit-motion.svg` and `pumpit-lockup.svg` from `local/brand/` when available. Other builds display the website link as text in the browser.
 

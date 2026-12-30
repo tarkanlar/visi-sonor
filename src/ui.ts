@@ -75,16 +75,29 @@ const portrait = hasPortrait
       import: 'default',
     })['../assets/Visi-Sonor.png']
 const project = 'https://github.com/tarkanlar/visi-sonor'
+const downloads = project + '/releases/latest/download'
 function macInfo() {
   return `
   <dialog id="mac-info" class="glass" aria-labelledby="mac-heading">
     <div class="title"><h2 id="mac-heading">Play on your trackpad</h2>${button('close-mac', 'Close Mac download', icon(X))}</div>
-    <p>The Mac app reads your trackpad’s sensors to follow each finger. Tap without clicking, slide to bend a note, or hold a chord with both hands.</p>
-    <p>Open the app and press ${key('T')} to play. Press ${key('Esc')} to get your cursor back.</p>
-    <a id="download-mac" href="${project}/releases/latest/download/Visi-Sonor-macOS-universal.zip">${icon(Download, 18)} Download for Mac</a>
-    <small>macOS 13+ · Apple silicon and Intel</small>
-    <p class="mac-note">This build is ad hoc signed. If macOS blocks it, you can build from source or keep playing here with touch, mouse or keys.</p>
-    <a id="mac-source" href="${project}#build-from-source" target="_blank" rel="noopener noreferrer">Source and build instructions on GitHub ${icon(ArrowUpRight, 15)}</a>
+    <p>The Mac app follows each finger. Tap without clicking, slide to bend a note or play chords with both hands.</p>
+    <a id="download-mac" href="${downloads}/Visi-Sonor.dmg">${icon(Download, 18)} Download for Mac</a>
+    <small>macOS 13+ · Apple silicon and Intel · DMG</small>
+    <ol>
+      <li>Open <strong>Visi-Sonor.dmg</strong> and drag the app to <strong>Applications</strong>.</li>
+      <li>Open <strong>Visi-Sonor</strong> from Applications.</li>
+      <li>Press ${key('T')} to play and ${key('Esc')} to get your cursor back.</li>
+    </ol>
+    <details>
+      <summary>If macOS can’t verify Visi-Sonor</summary>
+      <p>Apple hasn’t notarized this app. Only continue if you trust this download. Stop if macOS reports damage or malware.</p>
+      <p>After trying to open the app, go to <strong>System Settings → Privacy &amp; Security</strong>. Find Visi-Sonor, choose <strong>Open Anyway</strong> if available and confirm.</p>
+      <a href="https://support.apple.com/en-us/102445" target="_blank" rel="noopener noreferrer">Apple’s guide to opening apps ${icon(ArrowUpRight, 15)}</a>
+    </details>
+    <div class="mac-links">
+      <a id="mac-zip" href="${downloads}/Visi-Sonor-macOS-universal.zip">Download ZIP</a>
+      <a id="mac-source" href="${project}#build-from-source" target="_blank" rel="noopener noreferrer">Build from source ${icon(ArrowUpRight, 15)}</a>
+    </div>
   </dialog>`
 }
 export function makeUI(native: boolean, hasOriginal: boolean) {

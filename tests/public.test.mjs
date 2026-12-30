@@ -74,6 +74,10 @@ test('browser links to the standalone app and pauses keyboard notes while the do
     const link = info.locator('#download-mac')
     assert.equal(
       await link.getAttribute('href'),
+      'https://github.com/tarkanlar/visi-sonor/releases/latest/download/Visi-Sonor.dmg',
+    )
+    assert.equal(
+      await info.locator('#mac-zip').getAttribute('href'),
       'https://github.com/tarkanlar/visi-sonor/releases/latest/download/Visi-Sonor-macOS-universal.zip',
     )
     assert.equal(
@@ -83,12 +87,40 @@ test('browser links to the standalone app and pauses keyboard notes while the do
     await page.keyboard.down('a')
     assert.equal(await page.locator('body').getAttribute('data-voices'), '0')
     await page.keyboard.up('a')
+    await info.locator('summary').click()
+    assert.ok(await info.getByText('Open Anyway', { exact: true }).isVisible())
+    assert.equal(
+      await info.locator('details a').getAttribute('href'),
+      'https://support.apple.com/en-us/102445',
+    )
+    assert.ok(await info.evaluate((el) => el.scrollWidth <= el.clientWidth))
+    await info.locator('summary').click()
     await page.keyboard.press('Escape')
     assert.equal(await info.isVisible(), false)
   }
   await page.keyboard.down('a')
   assert.equal(await page.locator('body').getAttribute('data-voices'), '1')
   await page.keyboard.up('a')
+})
+
+test('the Mac help link opens install instructions on load and within the player', async (t) => {
+  const browser = await chromium.launch({ args: ['--mute-audio', '--disable-webgl'] })
+  t.after(() => browser.close())
+  const page = await browser.newPage({ viewport: { width: 320, height: 568 } })
+  const errors = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  const base = new URL('../dist/index.html?from=installer', import.meta.url).href
+  for (const close of ['button', 'Escape']) {
+    await page.goto(base + '#mac')
+    const info = page.locator('#mac-info')
+    await info.waitFor({ state: 'visible', timeout: 5000 })
+    assert.ok(await info.locator('#download-mac').isVisible())
+    if (close === 'button') await info.locator('#close-mac').click()
+    else await page.keyboard.press('Escape')
+    await page.waitForURL(base, { timeout: 5000 })
+    assert.equal(await info.isVisible(), false)
+  }
+  assert.deepEqual(errors, [])
 })
 
 test('Pumpit sits below the playable field and keeps keyboard link activation', async (t) => {
